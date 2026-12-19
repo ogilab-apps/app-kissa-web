@@ -101,6 +101,7 @@
 !/src/scene/plants.js
 !/src/scene/register.js
 !/src/scene/room.js
+!/src/scene/sleepingCat.js
 !/src/scene/storefront.js
 !/src/scene/woodstove.js
 !/src/sounds/CREDITS.md
