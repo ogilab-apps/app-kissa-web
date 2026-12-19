@@ -97,6 +97,7 @@
 !/src/scene/objects.js
 !/src/scene/outside.js
 !/src/scene/paving.js
+!/src/scene/pendants.js
 !/src/scene/plants.js
 !/src/scene/register.js
 !/src/scene/room.js

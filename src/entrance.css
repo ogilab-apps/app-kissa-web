@@ -195,6 +195,28 @@ body .power-toggle.chip[aria-pressed="true"] {
   opacity: .76;
   filter: drop-shadow(0 0 3px #ffac46) drop-shadow(0 0 10px #ff8a22);
 }
+
+#door .door-cue, #door::after {
+  left: max(6%, 5px);
+  top: 44.55%;
+}
+#door .door-cue {
+  width: clamp(14px, 14%, 25px);
+  height: auto;
+  translate: -50% -100%;
+  color: #ffe2ae;
+  stroke-width: 2;
+  opacity: .88;
+  filter: drop-shadow(0 1px 1px #311501) drop-shadow(0 0 3px #ffaf5680);
+}
+
+#door::after {
+  content: "";
+  position: absolute;
+  width: 44px;
+  height: calc(16.36% + 44px);
+  translate: -50% -32px;
+}
 #door::before {
   content: "";
   position: absolute;
@@ -212,6 +234,13 @@ body .power-toggle.chip[aria-pressed="true"] {
     animation: door-breathe 3.8s ease-in-out infinite;
   }
   @keyframes door-breathe { 0%, 100% { opacity: .56; } 48% { opacity: 1; } }
+  #door:not(:hover, :focus-visible, :active) .door-cue {
+    animation: handle-nudge 3.8s ease-in-out infinite;
+  }
+  @keyframes handle-nudge {
+    0%, 100% { transform: translateY(-2px); opacity: .79; }
+    48% { transform: translateY(1px); opacity: 1; }
+  }
 }
 #door:is(:hover, :focus-visible, :active) .door-light {
   opacity: 1;
@@ -273,6 +302,10 @@ body .power-toggle.chip[aria-pressed="true"] {
   .loader { --edge: 10px; }
   .ld-tools .locale button[data-lang] { padding-inline: 4px; }
 }
-@media (max-height: 560px) and (orientation: landscape) {
-  .ld-tools { top: 6px; }
+
+@media (max-height: 700px) and (orientation: landscape) {
+  .ld-tools { top: max(6px, env(safe-area-inset-top)); }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .ld-tools { left: max(var(--edge), env(safe-area-inset-left)); right: auto; }
 }

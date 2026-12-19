@@ -269,8 +269,8 @@ html[lang='en'] .lang-switch [data-lang='en'] {
 #btn-menu {
   position: relative;
   color: #fff4da;
-  font: 700 14px/1 var(--mincho);
-  letter-spacing: .1em;
+  font: 700 14px/1 Georgia, serif;
+  letter-spacing: .08em;
   white-space: nowrap;
   border: 1px solid #ecc98c;
   border-radius: 4px;
@@ -296,7 +296,6 @@ html[lang='en'] .lang-switch [data-lang='en'] {
 }
 #btn-menu:active { transform: translateY(1px); }
 #btn-menu:focus-visible { outline: 2px solid #fff4d4; outline-offset: 4px; }
-:lang(en)#btn-menu { font-family: Georgia, serif; letter-spacing: .055em; }
 .hud .bgm[aria-pressed='true'] { color: #ffda95; }
 .hud .vol { font-size: 13px; }
 .hud .tod-menu, .hud .vol-menu { border-radius: 5px; }
