@@ -104,6 +104,16 @@
 .ld-bgm-state, .ld-tools .locale button[aria-pressed="true"] { color: var(--amber); }
 .ld-bgm[aria-pressed="false"] .ld-bgm-state { color: inherit; }
 .ld-bgm svg { margin-right: 3px; }
+.ld-bgm[data-waiting] { border-color: #ffda9599; }
+.ld-bgm[data-waiting] :is(svg, span) { display: none; }
+.ld-bgm[data-waiting] .ld-bgm-state { font: 700 12px/1 var(--gothic); }
+.ld-bgm[data-waiting]::before {
+  content: "";
+  width: 10px;
+  height: 12px;
+  background: var(--amber);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
 
 .power-toggle.chip {
   display: inline-flex;
