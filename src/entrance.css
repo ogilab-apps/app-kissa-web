@@ -149,7 +149,7 @@ body .power-toggle.chip[aria-pressed="true"] {
   .hud .power-toggle { padding-inline: 9px; }
   .hud .power-toggle { gap: 4px; }
   .hud-nav { gap: 5px; }
-  .hud .bgm-lbl { display: none; }
+  .hud .bgm { padding-inline: 7px; gap: 4px; font-size: 11px; }
   .hud .chip { padding-inline: 8px; }
 }
 @media (min-width: 641px) and (max-width: 810px) {
@@ -160,7 +160,8 @@ body .power-toggle.chip[aria-pressed="true"] {
 }
 @media (min-width: 641px) and (max-width: 865px), (max-width: 375px) {
   .hud .lang-switch button { padding-inline: 5px; }
-  .hud .bgm-state { display: none; }
+  .hud .bgm { padding-inline: 5px; gap: 3px; }
+  .hud .bgm svg, .hud .bgm .eq { width: 12px; }
   .hud .chip { padding-inline: 6px; }
   .hud .power-toggle svg { display: none; }
 }

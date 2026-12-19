@@ -130,14 +130,12 @@
           <button type="button" data-lang="en" lang="en" aria-pressed="false" title="Show in English">EN</button>
         </div>
 
-        <button id="ld-bgm" class="ld-bgm" type="button" aria-pressed="true" aria-label="BGM をオフにする">
+        <button id="ld-bgm" class="ld-bgm" type="button" aria-pressed="true" aria-label="すべての音を消す">
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 17.5V6.2l10-2.2v11.3" />
-            <circle cx="6.6" cy="17.6" r="2.6" />
-            <circle cx="16.6" cy="15.4" r="2.6" />
+            <path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>
             <path class="slash" d="M4 4l16 16" />
           </svg>
-          <span>BGM</span><b class="ld-bgm-state">ON</b>
+          <span>SOUND</span><b class="ld-bgm-state">ON</b>
         </button>
       </div>
     </div>
@@ -182,19 +180,13 @@
           </div>
         </div>
         <div class="bgm-wrap">
-          <button id="btn-bgm" class="bgm" aria-pressed="false" aria-label="BGM をオンにする" title="BGM オン／オフ">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M9 17.5V6.2l10-2.2v11.3" />
-              <circle cx="6.6" cy="17.6" r="2.6" />
-              <circle cx="16.6" cy="15.4" r="2.6" />
-              <path class="slash" d="M4 4l16 16" />
-            </svg>
-            <span class="bgm-lbl">BGM</span>
+          <button id="btn-bgm" class="bgm" aria-pressed="false" aria-label="BGMを再生" title="BGMを再生">
+            <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3.1Q4 1.9 5.2 2.5L15 8.2Q16.2 9 15 9.8L5.2 15.5Q4 16.1 4 14.9Z"/></svg>
             <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            <span class="bgm-state">OFF</span>
+            <span class="bgm-lbl">BGM</span>
           </button>
           <button id="btn-vol" class="vol" aria-expanded="false" aria-controls="vol-menu" aria-label="選曲と音量" title="選曲と音量" data-en-aria="Choose music and volume" data-en-title="Choose music and volume">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" /><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mute-x" d="m16 10 5 5m0-5-5 5"/></svg>
             <span data-en="Music">選曲</span>
           </button>
           <div id="vol-menu" class="vol-menu" hidden>
@@ -217,6 +209,9 @@
             </fieldset>
             <button type="button" id="btn-record" class="chip"></button>
             <div class="volume-row">
+              <button id="btn-mute" type="button" aria-label="すべての音を消す" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/><path class="mute-x" d="m16 10 5 5m0-5-5 5"/></svg>
+              </button>
               <label for="vol-range" data-en="Volume">音量</label>
               <input id="vol-range" type="range" min="0" max="100" step="1" value="70" />
               <output id="vol-val">70</output>
