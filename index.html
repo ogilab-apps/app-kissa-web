@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>App喫茶</title>
+    <link rel="preload" as="image" href="./src/storefront.webp" media="(aspect-ratio > 1/1)" fetchpriority="high" />
+    <link rel="preload" as="image" href="./src/storefront-tall.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="App喫茶" />
+    <meta property="og:description" content="格子戸を開けると、そこはアプリに出会える3Dの純喫茶。Arukie、ピカパラ、shikakuLog、Jellimをカウンターでどうぞ。" />
+    <meta property="og:image" content="https://ogilab-apps.github.io/app-kissa-web/src/storefront.webp" />
+    <meta property="og:image:alt" content="雨の路地に灯るApp喫茶の窓明かり。扉の右のベージュの立て看板に「New Release!」の文字と Arukie のアイコン" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="description" content="雨の路地に灯る、アプリに出会える3Dの純喫茶。Arukie、ピカパラ、shikakuLog、Jellimをカウンターでどうぞ。" />
+    <meta name="theme-color" content="#120b07" />
+
+    <script>!function(){var a=new URLSearchParams(location.search).get("lang");if("ja"!==a&&"en"!==a)try{a=localStorage.getItem("kissa-lang")}catch(n){a=null}"ja"!==a&&"en"!==a&&(a=/^ja\b/i.test(navigator.languages&&navigator.languages[0]||navigator.language||"")?"ja":"en"),document.documentElement.lang=a,"en"===a&&(document.title="App Kissa")}();
+</script>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%239b2b22'/%3E%3Cpath d='M40 12c-6 6 6 10 0 17M57 12c-6 6 6 10 0 17' fill='none' stroke='%23fbf4e4' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M18 38h58v10c0 16-13 29-29 29S18 64 18 48z' fill='%23fbf4e4'/%3E%3Cellipse cx='47' cy='41' rx='24' ry='4.5' fill='%235a2a18'/%3E%3Cpath d='M75 45c13-1 15 16 0 18' fill='none' stroke='%23fbf4e4' stroke-width='7' stroke-linecap='round'/%3E%3Crect x='10' y='82' width='74' height='7' rx='3.5' fill='%23fbf4e4'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+
+    <link
+      id="webfonts"
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300&family=Quicksand:wght@700&family=Stick&family=Yomogi&family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <link rel="stylesheet" href="./src/style.css" />
+    <link rel="stylesheet" href="./src/entrance.css" />
+    <link rel="stylesheet" href="./src/latte.css" />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js",
+          "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.min.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+      }
+    </script>
+
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js" />
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.min.js" />
+    <link rel="modulepreload" href="./src/main.js" />
+    <link rel="modulepreload" href="./src/ui.js" />
+    <link rel="modulepreload" href="./src/core/i18n.js" />
+    <link rel="modulepreload" href="./src/data/apps.js" />
+    <link rel="modulepreload" href="./src/data/apps.en.js" />
+    <link rel="modulepreload" href="./src/data/tables.js" />
+    <link rel="modulepreload" href="./src/core/helpers.js" />
+    <link rel="modulepreload" href="./src/core/fonts.js" />
+    <link rel="modulepreload" href="./src/core/post.js" />
+    <link rel="modulepreload" href="./src/core/camera.js" />
+    <link rel="modulepreload" href="./src/core/interaction.js" />
+    <link rel="modulepreload" href="./src/core/audio.js" />
+    <link rel="modulepreload" href="./src/core/jazz.js" />
+    <link rel="modulepreload" href="./src/core/piano.js" />
+    <link rel="modulepreload" href="./src/core/textures.js" />
+    <link rel="modulepreload" href="./src/scene/lighting.js" />
+    <link rel="modulepreload" href="./src/scene/room.js" />
+    <link rel="modulepreload" href="./src/scene/storefront.js" />
+    <link rel="modulepreload" href="./src/scene/materials.js" />
+    <link rel="modulepreload" href="./src/scene/counter.js" />
+    <link rel="modulepreload" href="./src/scene/decor.js" />
+    <link rel="modulepreload" href="./src/scene/register.js" />
+    <link rel="modulepreload" href="./src/scene/plants.js" />
+    <link rel="modulepreload" href="./src/scene/antiques.js" />
+    <link rel="modulepreload" href="./src/scene/clutter.js" />
+    <link rel="modulepreload" href="./src/scene/objects.js" />
+    <link rel="modulepreload" href="./src/scene/outside.js" />
+    <link rel="modulepreload" href="./src/scene/menu.js" />
+    <link rel="modulepreload" href="./src/scene/fx.js" />
+    <link rel="modulepreload" href="./src/stations/device.js" />
+    <link rel="modulepreload" href="./src/stations/showcase.js" />
+  </head>
+  <body>
+    <canvas id="scene" aria-label="App喫茶の店内（3D）。ドラッグで見回し、メニューやベルにふれられます。" data-en-aria="App Kissa, inside the shop (3D). Drag to look around; touch the menu or the bell."></canvas>
+
+    <div id="loader" class="loader">
+      <main aria-label="App喫茶" data-en-aria="App Kissa">
+        <div class="street-frame">
+          <div class="street-poster" aria-hidden="true"></div>
+          <button id="door">
+            <span class="entry-plaque">
+              <strong data-en="Enter">入店する</strong>
+              <svg class="entry-arrow" viewBox="0 0 34 16" aria-hidden="true"><path d="M1 8h31M23 1q3 5 9 7-6 2-9 7"/></svg>
+            </span>
+          </button>
+        </div>
+        <div class="street-shade"></div>
+        <div class="street-links">
+          <button id="browse" aria-label="アプリ一覧を見る" data-en-aria="Browse the apps">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>
+          </button>
+          <button id="contact" aria-label="ショップカード" data-en-aria="Shop card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg>
+          </button>
+        </div>
+      </main>
+      <div class="ld-info" hidden>
+        <p class="ld-msg" id="ld-msg" role="status">開店準備中</p>
+        <p class="ld-pct"><b id="ld-pct">0</b><small>%</small></p>
+        <div class="ld-bar"><i id="ld-bar"></i></div>
+      </div>
+      <div class="ld-tools">
+        <button type="button" class="power-toggle chip" aria-pressed="false" title="低出力モードで描画負荷を抑える" data-en-title="Reduce graphics load with low power mode" aria-label="低出力モード" data-en-aria="Low power mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17C-2 5 14 7 20 3c1 13-3 19-13 16M3 22l12-12"/></svg>
+          <span data-en="Low power">低出力</span>
+        </button>
+
+        <div class="lang-switch locale" role="group" aria-label="言語 / Language">
+          <button type="button" data-lang="ja" lang="ja" aria-pressed="true" title="日本語で表示">JA</button>
+          <button type="button" data-lang="en" lang="en" aria-pressed="false" title="Show in English">EN</button>
+        </div>
+
+        <button id="ld-bgm" class="ld-bgm" type="button" aria-pressed="true" aria-label="BGM をオフにする">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 17.5V6.2l10-2.2v11.3" />
+            <circle cx="6.6" cy="17.6" r="2.6" />
+            <circle cx="16.6" cy="15.4" r="2.6" />
+            <path class="slash" d="M4 4l16 16" />
+          </svg>
+          <span>BGM</span><b class="ld-bgm-state">ON</b>
+        </button>
+      </div>
+    </div>
+    <script>"en"===document.documentElement.lang&&(document.getElementById("ld-msg").textContent="Getting ready to open");
+</script>
+
+    <header id="hud" class="hud" hidden>
+      <div class="room-nav">
+        <a href="./" id="home" aria-label="店先に戻る" data-en-aria="Return to the entrance" title="店先に戻る" data-en-title="Return to the entrance">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h14v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6zM18 11h1a3 3 0 0 1 0 6h-2M2 22h18M8 2c-3 2 2 3 0 5m5-5c-3 2 2 3 0 5"/></svg>
+        </a>
+        <button id="btn-menu" class="chip">
+          <svg viewBox="0 0 26 24" aria-hidden="true">
+            <path d="M13 6Q9 3 3.5 4v13Q9 16 13 19q4-3 9.5-2V4Q17 3 13 6v13M1 7v13q7-1.5 12 1.5 5-3 12-1.5V7"/>
+            <path d="M17 5v7l1.6-1.5 1.6 1.5V4Z" fill="currentColor" stroke="none"/>
+          </svg>
+          <span data-en="Menu">お品書き</span>
+        </button>
+        <button id="btn-back" class="back" hidden>← 店内に戻る</button>
+      </div>
+      <nav class="hud-nav" aria-label="店内の操作" data-en-aria="Shop controls">
+        <button type="button" class="power-toggle chip" aria-pressed="false" title="低出力モードで描画負荷を抑える" data-en-title="Reduce graphics load with low power mode" aria-label="低出力モード" data-en-aria="Low power mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17C-2 5 14 7 20 3c1 13-3 19-13 16M3 22l12-12"/></svg>
+          <span data-en="Low power">低出力</span>
+        </button>
+        <div class="lang-switch" role="group" aria-label="言語 / Language">
+          <button type="button" data-lang="ja" lang="ja" aria-pressed="true" title="日本語で表示">日本語</button>
+          <button type="button" data-lang="en" lang="en" aria-pressed="false" title="Show in English">EN</button>
+        </div>
+        <button id="btn-list" class="chip"><span class="long" data-en="All apps">アプリ一覧</span><span class="short" data-en="Apps">一覧</span></button>
+        <div class="tod">
+          <button id="btn-tod" class="chip" aria-haspopup="true" aria-expanded="false">昼 ▾</button>
+          <div id="tod-menu" class="tod-menu" hidden>
+            <button data-tod="auto" data-en="Right now">いまの時間</button>
+            <button data-tod="morning" data-en="Morning">朝</button>
+            <button data-tod="day" data-en="Day">昼</button>
+            <button data-tod="evening" data-en="Evening">夕</button>
+            <button data-tod="night" data-en="Night">夜</button>
+          </div>
+        </div>
+        <div class="bgm-wrap">
+          <button id="btn-bgm" class="bgm" aria-pressed="false" aria-label="BGM をオンにする" title="BGM オン／オフ">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 17.5V6.2l10-2.2v11.3" />
+              <circle cx="6.6" cy="17.6" r="2.6" />
+              <circle cx="16.6" cy="15.4" r="2.6" />
+              <path class="slash" d="M4 4l16 16" />
+            </svg>
+            <span class="bgm-lbl">BGM</span>
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="bgm-state">OFF</span>
+          </button>
+          <button id="btn-vol" class="vol" aria-expanded="false" aria-controls="vol-menu" aria-label="選曲と音量" title="選曲と音量" data-en-aria="Choose music and volume" data-en-title="Choose music and volume">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" /><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /></svg>
+            <span data-en="Music">選曲</span>
+          </button>
+          <div id="vol-menu" class="vol-menu" hidden>
+            <details class="sound-credits">
+              <summary aria-label="音源クレジット" data-en-aria="Recording credits">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8"/><path d="M10 9v6m0-10v2"/></svg>
+              </summary>
+              <div>
+                <a href="https://github.com/Tonejs/audio/tree/master/salamander" target="_blank" rel="noopener">Salamander Grand Piano</a><br>
+                Alexander Holm · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a><br>
+                <span data-en="Trimmed, sampled and repitched">抜粋・音量調整・移調</span><br>
+                <a href="https://github.com/sgossner/VSCO-2-CE" target="_blank" rel="noopener">VSCO 2 CE</a> · Versilian Studios · CC0<br>
+                <a href="https://freesound.org/people/ceich93/sounds/263864/" target="_blank" rel="noopener">fire_crackling</a> · ceich93 · CC0
+              </div>
+            </details>
+            <fieldset class="record-list">
+              <legend data-en="Music genre">BGMジャンル</legend>
+              <label><input type="radio" name="music-genre" value="jazz" checked /><span>JAZZ<small data-en="Last Tram">最終電車</small></span></label>
+              <label><input type="radio" name="music-genre" value="piano" /><span><span data-en="Piano">ピアノ</span><small data-en="After the Rain">雨あがり</small></span></label>
+            </fieldset>
+            <button type="button" id="btn-record" class="chip"></button>
+            <div class="volume-row">
+              <label for="vol-range" data-en="Volume">音量</label>
+              <input id="vol-range" type="range" min="0" max="100" step="1" value="70" />
+              <output id="vol-val">70</output>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <button type="button" id="btn-stove" class="chip stove-switch" role="switch" aria-checked="true" aria-label="薪ストーブ" data-en-aria="Wood stove" hidden>
+      <span data-en="Wood stove">薪ストーブ</span> <b aria-hidden="true">ON</b>
+    </button>
+    <div id="seat-actions" hidden>
+      <button id="look-fire" class="chip" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c1 6-6 7-4 12-2-1-3-3-3-4-5 8 1 12 6 12s10-5 7-12c0 3-2 4-2 4 1-6-2-9-4-12Z"/></svg>
+        <span data-en="Look at the stove">薪火を見る</span>
+        <span data-en="Face the counter" hidden>正面を見る</span>
+      </button>
+      <button id="make-latte" class="chip" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="12" r="9"/><path d="M19 10c5-1 5 5 0 4M10 16C-1 8 9 6 10 10c2-4 10-2 0 6Z"/></svg>
+        <span data-en="Latte art">ラテアート</span>
+      </button>
+    </div>
+    <section id="latte" aria-label="ラテアート" data-en-aria="Latte art" hidden>
+      <p id="latte-tip">
+        <span data-hint="milk" data-en="Drag to draw · Hold to pour milk">なぞって描く・長押しでミルクを注ぐ</span>
+        <span data-hint="coffee" data-en="Draw fine lines with coffee" hidden>珈琲で細い線を描く</span>
+        <span data-hint="pick" data-en="Drag through the foam to shape it" hidden>泡をなぞって模様を引き伸ばす</span>
+      </p>
+      <div class="latte-tools">
+        <div class="patterns" role="group" aria-label="お手本を注ぐ" data-en-aria="Pour a design">
+          <button data-pattern="heart" aria-label="ハートを注ぐ" data-en-aria="Pour a heart" title="ハート" data-en-title="Heart"></button>
+          <button data-pattern="leaf" aria-label="リーフを注ぐ" data-en-aria="Pour a rosetta" title="リーフ" data-en-title="Rosetta"></button>
+          <button data-pattern="cat" aria-label="ねこを描く" data-en-aria="Draw a cat" title="ねこ" data-en-title="Cat"></button>
+        </div>
+        <div role="group" class="inks" aria-label="描く道具" data-en-aria="Drawing tools">
+          <button data-ink="milk" aria-pressed="true" data-en="Milk">ミルク</button>
+          <button data-ink="coffee" aria-pressed="false" data-en="Coffee">珈琲</button>
+          <button data-ink="pick" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 6-8 8-9a2 2 0 0 1 3 3l-9 8-8 6Zm6-8 2 2"/></svg>
+            <span data-en="Pick">ピック</span>
+          </button>
+        </div>
+        <div class="edits">
+          <button id="latte-undo" aria-label="ひとつ戻す" data-en-aria="Undo" title="ひとつ戻す" data-en-title="Undo" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 3 9l5 5M4 9h10a6 6 0 0 1 0 12h-4"/></svg>
+          </button>
+          <button id="latte-clear" aria-label="描き直す" data-en-aria="Clear design" title="描き直す" data-en-title="Clear design">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>
+          </button>
+        </div>
+        <button id="latte-done" data-en="Finish">完成</button>
+      </div>
+    </section>
+    <div id="tooltip" class="tooltip" aria-hidden="true"></div>
+
+    <button type="button" id="cue-menu" class="cue" aria-label="メニューを開く" data-en-aria="Open the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" /></svg></button>
+    <button type="button" id="cue-record" class="cue" aria-label="蓄音機でレコードをかける" data-en-aria="Play a record on the gramophone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" /></svg></button>
+    <aside id="card" class="card" hidden aria-live="polite"></aside>
+    <dialog id="shopcard" class="overlay" aria-labelledby="shop-title"></dialog>
+    <dialog id="list" class="overlay" aria-labelledby="list-title"></dialog>
+    <dialog id="gallery" aria-label="スクリーンショット" data-en-aria="Screenshots"></dialog>
+
+    <script type="module" src="./src/entrance.js"></script>
+  </body>
+</html>

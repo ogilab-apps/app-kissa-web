@@ -1,0 +1,1 @@
+import{bilingual as e}from"../core/i18n.js";export const TABLES=[{id:"window",name:"窓ぎわの席",status:"reserved",items:[]},{id:"corner",name:"奥のテーブル席",status:"reserved",items:[]}];const o={window:{name:"Window seat"},corner:{name:"Back table"}};for(const n of TABLES)e(n,o[n.id]);

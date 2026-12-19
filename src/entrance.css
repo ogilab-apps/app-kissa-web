@@ -1,0 +1,223 @@
+.loader {
+  --edge: clamp(24px, 3.6vw, 76px);
+  --amber: #ffda95;
+  --milk: #fff4db;
+  --display: Georgia, 'Times New Roman', serif;
+  color: var(--milk);
+}
+
+.street-frame {
+  position: absolute;
+  width: max(250dvh, 100%);
+  height: max(100%, 40vw);
+  left: min(50%, calc(95% - 76.8dvh));
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.street-poster, .street-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.street-poster {
+  background: #081824 url('./storefront.webp') center / cover no-repeat;
+  transition: opacity .65s;
+}
+.live .street-poster { opacity: 0; }
+.street-shade {
+  background: radial-gradient(ellipse at 58% 48%, transparent 48%, #020b195e),
+              linear-gradient(#02091955, transparent 18% 80%, #02091866);
+}
+#door {
+  position: absolute;
+  left: 65.73%;
+  top: 55%;
+  width: 10.1%;
+  height: 59%;
+  transform: translate(-50%,-50%);
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.loader button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.loader svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+.ld-tools {
+  position: absolute;
+  top: max(4.4vh, env(safe-area-inset-top), 18px);
+  height: 40px;
+}
+.ld-tools { right: var(--edge); gap: 12px; }
+.ld-tools .locale, .ld-bgm {
+  height: 40px;
+  border-radius: 6px;
+  background: #071321ba;
+  border-color: #ffedcc61;
+  backdrop-filter: blur(9px);
+}
+.ld-bgm { order: -1; padding-inline: 15px; }
+.ld-bgm:hover, .ld-tools .locale:hover { background: #061324ed; }
+.ld-tools .locale { padding: 0 9px; gap: 0; }
+.ld-tools .locale::before {
+  content: '/';
+  color: #ffeccd70;
+  font: 14px var(--display);
+}
+.ld-tools [data-lang="ja"] { order: -1; }
+.ld-tools .locale button[data-lang], .ld-bgm {
+  color: var(--milk);
+  font: bold 14px/1 var(--display);
+  letter-spacing: .05em;
+}
+.ld-tools .locale button[data-lang] {
+  background: none;
+  height: 100%;
+  padding-inline: 8px;
+}
+.ld-tools .locale button[aria-pressed="false"]:not(:hover) { opacity: .66; }
+.ld-bgm-state, .ld-tools .locale button[aria-pressed="true"] { color: var(--amber); }
+.ld-bgm[aria-pressed="false"] .ld-bgm-state { color: inherit; }
+.ld-bgm svg { margin-right: 3px; }
+
+.power-toggle.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 11px;
+  font-size: 12px;
+}
+.ld-tools .power-toggle {
+  order: -2;
+  height: 40px;
+  border-radius: 6px;
+  background: #071321ba;
+  border-color: #ffedcc61;
+}
+.power-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body .power-toggle.chip[aria-pressed="true"] {
+  background: #ffda95;
+  color: #38200c;
+  border-color: #ffe7b7;
+}
+.power-toggle.chip[aria-pressed="true"] svg { fill: #a8663347; }
+@media (max-width: 950px) {
+  .hud .power-toggle { padding-inline: 9px; }
+  .hud .power-toggle span { display: none; }
+  .hud-nav { gap: 5px; }
+  .hud .bgm-lbl { display: none; }
+  .hud .chip { padding-inline: 8px; }
+}
+@media (min-width: 641px) and (max-width: 810px) {
+  .hud .vol span, .hud .chip .long { display: none; }
+  .hud .chip .short { display: inline; }
+  .hud .vol { padding: 0 9px; }
+  .hud .lang-switch button { padding-inline: 6px; }
+}
+@media (min-width: 376px) and (max-width: 640px) {
+  html[lang="ja"] .hud .power-toggle span { display: inline; }
+}
+@media (max-width: 375px) {
+  .hud .lang-switch button { padding-inline: 5px; }
+  .hud .bgm-state { display: none; }
+  .hud .chip { padding-inline: 6px; }
+  .ld-tools .power-toggle { padding-inline: 6px; gap: 3px; }
+}
+
+.street-links {
+  position: absolute;
+  bottom: max(4vh, env(safe-area-inset-bottom), 12px);
+  left: var(--edge);
+  display: flex;
+  gap: 10px;
+}
+.street-links button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  color: var(--milk);
+  border-radius: 50%;
+  border: 1px solid #ffedcc70;
+  background: #09121ccc;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 18px #02091859;
+  transition: color .3s, background .3s, transform .3s;
+}
+#door .entry-plaque {
+  top: 12%;
+  flex: none;
+  width: clamp(140px, 94%, 218px);
+  left: min(0px, calc(50% - 70px));
+  height: clamp(48px, 6.5dvh, 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75em;
+  font-size: clamp(16px, 2.1dvh, 22px);
+}
+#door .entry-plaque::before { inset: 4px; }
+#door strong { font-weight: inherit; }
+#door .entry-arrow { width: 1.6em; height: 1em; stroke-width: 1.6; color: #ffdf9c; }
+#door:focus-visible { outline: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .entry-arrow { animation: beckon 3.6s ease-in-out infinite; }
+  @keyframes beckon {
+    0%, 65%, 100% { transform: translateX(0); }
+    82% { transform: translateX(4px); }
+  }
+}
+.street-links button:hover {
+  transform: scale(1.09);
+  background: var(--milk);
+  color: #37200e;
+}
+.loader :is(.street-links, #door, .ld-info, .street-shade) { transition: opacity .45s; }
+.loader.starting :is(.street-links, #door),
+.loader.ld-open :is(.ld-info, .street-shade) { opacity: 0; pointer-events: none; }
+.loader.ld-open .ld-info { animation: none; }
+@media (max-aspect-ratio: 1/1) {
+  .street-frame { width: 100dvh; left: min(50%, calc(95% - 28.5dvh)); }
+  .street-poster { background-image: url('./storefront-tall.webp'); background-position: center; }
+  #door { left: 55.55%; top: 58.5%; width: 16.46%; height: 39.5%; }
+  #door .entry-plaque { font-size: clamp(16px, 1.9dvh, 22px); gap: .6em; }
+  .ld-tools { top: max(env(safe-area-inset-top), 2vh, 14px); }
+}
+@media (max-width: 720px) {
+  .loader { --edge: 18px; }
+  .ld-tools { gap: 6px; left: auto; }
+  .ld-tools .locale button[data-lang], .ld-bgm { font-size: 12px; padding-inline: 6px; }
+  .ld-tools .locale { padding: 0 4px; }
+  .ld-bgm { gap: 4px; padding-inline: 10px; }
+  .ld-bgm svg { margin: 0; }
+}
+@media (max-width: 360px) {
+  .ld-bgm span { display: none; }
+  .loader { --edge: 10px; }
+  .ld-tools .locale button[data-lang] { padding-inline: 4px; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .ld-tools { top: 6px; }
+  #door .entry-plaque { top: 10%; }
+}
