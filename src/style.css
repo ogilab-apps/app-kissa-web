@@ -266,7 +266,7 @@ html[lang='en'] .lang-switch [data-lang='en'] {
 }
 #btn-record:hover { background: #ffedc1; }
 
-#btn-menu, .entry-plaque {
+#btn-menu {
   position: relative;
   color: #fff4da;
   font: 700 14px/1 var(--mincho);
@@ -279,7 +279,7 @@ html[lang='en'] .lang-switch [data-lang='en'] {
   box-shadow: 0 2px 4px #15070666, 0 5px 16px #12070752;
   transition: filter .22s ease, transform .22s ease;
 }
-#btn-menu::before, .entry-plaque::before {
+#btn-menu::before {
   content: "";
   position: absolute;
   inset: 3px;
@@ -290,13 +290,13 @@ html[lang='en'] .lang-switch [data-lang='en'] {
 }
 #btn-menu { padding: 0 16px; }
 #btn-menu svg { color: #ffdf9c; stroke-width: 1.35; width: 21px; }
-#btn-menu:is(:hover, :focus-visible), #door:is(:hover, :focus-visible) .entry-plaque {
+#btn-menu:is(:hover, :focus-visible) {
   filter: brightness(1.17);
   transform: translateY(-2px);
 }
-#btn-menu:active, #door:active .entry-plaque { transform: translateY(1px); }
-#btn-menu:focus-visible, #door:focus-visible .entry-plaque { outline: 2px solid #fff4d4; outline-offset: 4px; }
-:lang(en):is(#btn-menu, .entry-plaque) { font-family: Georgia, serif; letter-spacing: .055em; }
+#btn-menu:active { transform: translateY(1px); }
+#btn-menu:focus-visible { outline: 2px solid #fff4d4; outline-offset: 4px; }
+:lang(en)#btn-menu { font-family: Georgia, serif; letter-spacing: .055em; }
 .hud .bgm[aria-pressed='true'] { color: #ffda95; }
 .hud .vol { font-size: 13px; }
 .hud .tod-menu, .hud .vol-menu { border-radius: 5px; }
@@ -559,13 +559,34 @@ html[lang='en'] .lang-switch [data-lang='en'] {
   font: 500 13px/1 var(--gothic);
   animation: fade-in 0.5s both;
 }
-.stove-switch {
+.stove-switch, #record-actions {
   position: fixed;
   z-index: 19;
-  bottom: max(22px, env(safe-area-inset-bottom));
+  bottom: max(22px, calc(env(safe-area-inset-bottom) + 8px));
   left: 50%;
   transform: translateX(-50%);
   min-height: 44px;
+}
+#record-actions {
+  display: flex;
+  gap: 8px;
+}
+#record-actions button {
+  min-height: 44px;
+  padding-inline: clamp(10px, 3vw, 16px);
+  border: 1px solid #ffdda480;
+  border-radius: 5px;
+  background: #170e09e8;
+  font: 700 14px/1 var(--mincho);
+  letter-spacing: .02em;
+}
+#record-actions :is(#btn-gramophone, #record-choose[aria-expanded="true"]) {
+  color: #38200c;
+  background: #ffda95;
+}
+#record-actions button:hover { filter: brightness(1.1); }
+@media (max-width: 360px) {
+  #record-actions button { padding-inline: 8px; font-size: 13px; }
 }
 .stove-switch b {
   margin-inline-start: 6px;

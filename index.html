@@ -10,7 +10,7 @@
     <meta property="og:title" content="App喫茶" />
     <meta property="og:description" content="格子戸を開けると、そこはアプリに出会える3Dの純喫茶。Arukie、ピカパラ、shikakuLog、Jellimをカウンターでどうぞ。" />
     <meta property="og:image" content="https://ogilab-apps.github.io/app-kissa-web/src/storefront.webp" />
-    <meta property="og:image:alt" content="雨の路地に灯るApp喫茶の窓明かり。扉の右のベージュの立て看板に「New Release!」の文字と Arukie のアイコン" />
+    <meta property="og:image:alt" content="雨の路地に灯るApp喫茶の窓明かり。扉の右のベージュの立て看板に「New Release!」の文字と Arukie のアイコンと名前" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="description" content="雨の路地に灯る、アプリに出会える3Dの純喫茶。Arukie、ピカパラ、shikakuLog、Jellimをカウンターでどうぞ。" />
     <meta name="theme-color" content="#120b07" />
@@ -85,14 +85,35 @@
       <main aria-label="App喫茶" data-en-aria="App Kissa">
         <div class="street-frame">
           <div class="street-poster" aria-hidden="true"></div>
-          <button id="door">
-            <span class="entry-plaque">
-              <strong data-en="Enter">入店する</strong>
-              <svg class="entry-arrow" viewBox="0 0 34 16" aria-hidden="true"><path d="M1 8h31M23 1q3 5 9 7-6 2-9 7"/></svg>
-            </span>
+          <button id="door" type="button" aria-label="扉を開けて入店する" data-en-aria="Open the door and enter">
+            <svg class="door-light" viewBox="0 0 200 440" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="jamb" x1="0" y1="0" x2="1" y2=".4">
+                  <stop stop-color="#ffdfa3"/><stop offset=".5" stop-color="#ffb853" stop-opacity=".52"/>
+                  <stop offset="1" stop-color="#ffc367" stop-opacity=".12"/>
+                </linearGradient>
+                <radialGradient id="lamplight">
+                  <stop stop-color="#fff0ab" stop-opacity=".83"/><stop offset=".3" stop-color="#ffbb50" stop-opacity=".48"/>
+                  <stop offset="1" stop-color="#ff9834" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <path d="M3 15L197 2V438L2 418Z" fill="url(#jamb)" fill-opacity=".10" stroke="url(#jamb)" stroke-width="2"/>
+              <path d="M2 18V418L197 438" stroke="#ffd07a" stroke-width="2.6"/>
+              <ellipse cx="13" cy="232" rx="44" ry="70" fill="url(#lamplight)" stroke="none"/>
+              <path d="M12 196V268" stroke="#fff2bc" stroke-width="3"/>
+            </svg>
+            <svg class="open-sign" viewBox="0 0 640 256" preserveAspectRatio="none" aria-hidden="true">
+              <rect width="640" height="256" fill="#411e10" stroke="none"/>
+              <rect x="15" y="15" width="610" height="226" stroke="#eac27f" stroke-width="8"/>
+              <text x="320" y="185" text-anchor="middle" textLength="512" lengthAdjust="spacingAndGlyphs" stroke="none" fill="#fff2c9" font-family="Georgia,serif" font-size="166" font-weight="bold">OPEN</text>
+            </svg>
           </button>
         </div>
         <div class="street-shade"></div>
+        <button id="street-fit" type="button" aria-pressed="false" aria-label="店先全体を表示" data-en-aria="Show the whole café">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></svg>
+          <span data-en="Full view">全景</span><span data-en="Entrance">入口</span>
+        </button>
         <div class="street-links">
           <button id="browse" aria-label="アプリ一覧を見る" data-en-aria="Browse the apps">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>
@@ -108,9 +129,9 @@
         <div class="ld-bar"><i id="ld-bar"></i></div>
       </div>
       <div class="ld-tools">
-        <button type="button" class="power-toggle chip" aria-pressed="false" title="低出力モードで描画負荷を抑える" data-en-title="Reduce graphics load with low power mode" aria-label="低出力モード" data-en-aria="Low power mode">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17C-2 5 14 7 20 3c1 13-3 19-13 16M3 22l12-12"/></svg>
-          <span data-en="Low power">低出力</span>
+        <button type="button" class="power-toggle chip" aria-pressed="false" title="描画の負荷を抑えて消費電力を節約" data-en-title="Reduce graphics load and power use" aria-label="省電力モード" data-en-aria="Power saver">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="18" height="12" rx="2.5"/><path d="M22.5 10v4M12.5 8.7l-4 4h5l-3 3"/></svg>
+          <span data-en="Power saver">省電力</span>
         </button>
 
         <div class="lang-switch locale" role="group" aria-label="言語 / Language">
@@ -144,12 +165,12 @@
           </svg>
           <span data-en="Menu">お品書き</span>
         </button>
-        <button id="btn-back" class="back" hidden>← 店内に戻る</button>
+        <button id="btn-back" class="back" hidden>← 店内を見回す</button>
       </div>
       <nav class="hud-nav" aria-label="店内の操作" data-en-aria="Shop controls">
-        <button type="button" class="power-toggle chip" aria-pressed="false" title="低出力モードで描画負荷を抑える" data-en-title="Reduce graphics load with low power mode" aria-label="低出力モード" data-en-aria="Low power mode">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17C-2 5 14 7 20 3c1 13-3 19-13 16M3 22l12-12"/></svg>
-          <span data-en="Low power">低出力</span>
+        <button type="button" class="power-toggle chip" aria-pressed="false" title="描画の負荷を抑えて消費電力を節約" data-en-title="Reduce graphics load and power use" aria-label="省電力モード" data-en-aria="Power saver">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="18" height="12" rx="2.5"/><path d="M22.5 10v4M12.5 8.7l-4 4h5l-3 3"/></svg>
+          <span data-en="Eco">省電力</span>
         </button>
         <div class="lang-switch" role="group" aria-label="言語 / Language">
           <button type="button" data-lang="ja" lang="ja" aria-pressed="true" title="日本語で表示">日本語</button>
@@ -214,6 +235,10 @@
     <button type="button" id="btn-stove" class="chip stove-switch" role="switch" aria-checked="true" aria-label="薪ストーブ" data-en-aria="Wood stove" hidden>
       <span data-en="Wood stove">薪ストーブ</span> <b aria-hidden="true">ON</b>
     </button>
+    <div id="record-actions" role="group" aria-label="蓄音機" data-en-aria="Gramophone" hidden>
+      <button type="button" id="btn-gramophone" class="chip"></button>
+      <button type="button" id="record-choose" class="chip" aria-controls="vol-menu" aria-expanded="false" data-en="Music &amp; volume">選曲と音量</button>
+    </div>
     <div id="seat-actions" hidden>
       <button id="look-fire" class="chip" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c1 6-6 7-4 12-2-1-3-3-3-4-5 8 1 12 6 12s10-5 7-12c0 3-2 4-2 4 1-6-2-9-4-12Z"/></svg>
@@ -227,23 +252,23 @@
     </div>
     <section id="latte" aria-label="ラテアート" data-en-aria="Latte art" hidden>
       <p id="latte-tip">
-        <span data-hint="milk" data-en="Drag to draw · Hold to pour milk">なぞって描く・長押しでミルクを注ぐ</span>
+        <span data-hint="pick" data-en="Drag through the foam to shape it">泡をなぞって模様を引き伸ばす</span>
+        <span data-hint="milk" data-en="Drag to draw · Hold to pour milk" hidden>なぞって描く・長押しでミルクを注ぐ</span>
         <span data-hint="coffee" data-en="Draw fine lines with coffee" hidden>珈琲で細い線を描く</span>
-        <span data-hint="pick" data-en="Drag through the foam to shape it" hidden>泡をなぞって模様を引き伸ばす</span>
       </p>
       <div class="latte-tools">
+        <div role="group" class="inks" aria-label="描く道具" data-en-aria="Drawing tools">
+          <button data-ink="pick" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 6-8 8-9a2 2 0 0 1 3 3l-9 8-8 6Zm6-8 2 2"/></svg>
+            <span data-en="Pick">ピック</span>
+          </button>
+          <button data-ink="milk" aria-pressed="false" data-en="Milk">ミルク</button>
+          <button data-ink="coffee" aria-pressed="false" data-en="Coffee">珈琲</button>
+        </div>
         <div class="patterns" role="group" aria-label="お手本を注ぐ" data-en-aria="Pour a design">
           <button data-pattern="heart" aria-label="ハートを注ぐ" data-en-aria="Pour a heart" title="ハート" data-en-title="Heart"></button>
           <button data-pattern="leaf" aria-label="リーフを注ぐ" data-en-aria="Pour a rosetta" title="リーフ" data-en-title="Rosetta"></button>
           <button data-pattern="cat" aria-label="ねこを描く" data-en-aria="Draw a cat" title="ねこ" data-en-title="Cat"></button>
-        </div>
-        <div role="group" class="inks" aria-label="描く道具" data-en-aria="Drawing tools">
-          <button data-ink="milk" aria-pressed="true" data-en="Milk">ミルク</button>
-          <button data-ink="coffee" aria-pressed="false" data-en="Coffee">珈琲</button>
-          <button data-ink="pick" aria-pressed="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 6-8 8-9a2 2 0 0 1 3 3l-9 8-8 6Zm6-8 2 2"/></svg>
-            <span data-en="Pick">ピック</span>
-          </button>
         </div>
         <div class="edits">
           <button id="latte-undo" aria-label="ひとつ戻す" data-en-aria="Undo" title="ひとつ戻す" data-en-title="Undo" disabled>
@@ -259,7 +284,7 @@
     <div id="tooltip" class="tooltip" aria-hidden="true"></div>
 
     <button type="button" id="cue-menu" class="cue" aria-label="メニューを開く" data-en-aria="Open the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" /></svg></button>
-    <button type="button" id="cue-record" class="cue" aria-label="蓄音機でレコードをかける" data-en-aria="Play a record on the gramophone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" /></svg></button>
+    <button type="button" id="cue-record" class="cue" aria-label="蓄音機に近づく" data-en-aria="Go to the gramophone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" /></svg></button>
     <aside id="card" class="card" hidden aria-live="polite"></aside>
     <dialog id="shopcard" class="overlay" aria-labelledby="shop-title"></dialog>
     <dialog id="list" class="overlay" aria-labelledby="list-title"></dialog>
