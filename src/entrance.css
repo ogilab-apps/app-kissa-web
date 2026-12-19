@@ -5,27 +5,35 @@
   --display: Georgia, 'Times New Roman', serif;
   color: var(--milk);
 }
+.loader main {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.loader main.pannable { cursor: grab; }
+.loader main.dragging, .loader main.dragging #door { cursor: grabbing; }
 
 .street-frame {
   position: absolute;
-  --street-height: max(100dvh, 40vw);
+  --near: max(100dvh, 40vw);
+  --far: min(var(--near), 50vw);
+  --street-height: calc((var(--near) + var(--far)) / 2);
+  --entrance: max(0px, var(--near) * .768 - 45vw);
   width: calc(var(--street-height) * 2.5);
   height: var(--street-height);
-  left: calc(50% - var(--street-offset, max(0px, 76.8dvh - 45vw)));
+  left: calc(50% - var(--street-offset, var(--entrance) / 2));
   top: 50%;
   transform: translate(-50%, -50%);
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: pan-y pinch-zoom;
 }
-.street-frame.pannable { cursor: grab; }
-.street-frame.dragging, .street-frame.dragging #door { cursor: grabbing; }
 .street-poster, .street-shade {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 .street-poster {
+  inset-block: -20%;
   background: #081824 url('./storefront.webp') center / cover no-repeat;
   transition: opacity .65s;
 }
@@ -156,28 +164,6 @@ body .power-toggle.chip[aria-pressed="true"] {
   .hud .lang-switch button { padding-inline: 3px; }
 }
 
-.street-links {
-  position: absolute;
-  bottom: max(4vh, env(safe-area-inset-bottom), 12px);
-  left: var(--edge);
-  display: flex;
-  gap: 10px;
-}
-.street-links button {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  padding: 0;
-  color: var(--milk);
-  border-radius: 50%;
-  border: 1px solid #ffedcc70;
-  background: #09121ccc;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 4px 18px #02091859;
-  transition: color .3s, background .3s, transform .3s;
-}
-
 #door svg { position: absolute; pointer-events: none; }
 #door .open-sign {
   left: 21%;
@@ -246,45 +232,18 @@ body .power-toggle.chip[aria-pressed="true"] {
   opacity: 1;
   filter: drop-shadow(0 0 4px #fff0a4) drop-shadow(0 0 13px #ff9625);
 }
-#street-fit {
-  position: absolute;
-  right: var(--edge);
-  bottom: max(4vh, env(safe-area-inset-bottom), 12px);
-  gap: 7px;
-  height: 46px;
-  padding: 0 15px;
-  border: 1px solid #ffedcc70;
-  border-radius: 24px;
-  color: var(--milk);
-  background: #09121ccc;
-  backdrop-filter: blur(8px);
-  font: 700 13px var(--mincho);
-  letter-spacing: .05em;
-}
-#street-fit[aria-pressed="true"] span:first-of-type,
-#street-fit[aria-pressed="false"] span:last-of-type { display: none; }
-#street-fit[aria-pressed="true"] svg { transform: scale(.82); }
-#street-fit:hover { color: var(--amber); }
-@media (aspect-ratio > 1/1) {
-  #street-fit { left: calc(var(--edge) + 112px); right: auto; }
-}
-@media (min-aspect-ratio: 2/1) { #street-fit { display: none; } }
-.street-links button:hover {
-  transform: scale(1.09);
-  background: var(--milk);
-  color: #37200e;
-}
-.loader :is(.street-links, #door, #street-fit, .ld-info, .street-shade) { transition: opacity .45s; }
-.loader.starting :is(.street-links, #door, #street-fit),
+.loader :is(#door, .ld-info, .street-shade) { transition: opacity .45s; }
+.loader.starting #door,
 .loader.ld-open :is(.ld-info, .street-shade) { opacity: 0; pointer-events: none; }
 .loader.ld-open .ld-info { animation: none; }
 @media (max-aspect-ratio: 1/1) {
   .street-frame {
-    --street-height: min(100dvh, 230vw);
+    --near: min(100dvh, 230vw);
+    --far: calc(100vw / 1.48);
+    --entrance: max(0px, var(--near) * .592 - 45vw);
     width: calc(var(--street-height) * 1.5);
-    left: calc(50% - var(--street-offset, max(0px, var(--street-height) * .592 - 45vw)));
   }
-  .street-poster { background-image: url('./storefront-tall.webp'); background-position: center; }
+  .street-poster { inset-block: -40%; background-image: url('./storefront-tall.webp'); }
   #door { left: 63.6%; top: 37.59%; width: 12.13%; height: 40.6%; }
   #door .door-light { transform: skewX(1.15deg); }
   .ld-tools { top: max(env(safe-area-inset-top), 2vh, 14px); }

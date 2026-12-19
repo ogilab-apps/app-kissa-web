@@ -113,18 +113,6 @@
           </button>
         </div>
         <div class="street-shade"></div>
-        <button id="street-fit" type="button" aria-pressed="false" aria-label="店先全体を表示" data-en-aria="Show the whole café">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></svg>
-          <span data-en="Full view">全景</span><span data-en="Entrance">入口</span>
-        </button>
-        <div class="street-links">
-          <button id="browse" aria-label="アプリ一覧を見る" data-en-aria="Browse the apps">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>
-          </button>
-          <button id="contact" aria-label="ショップカード" data-en-aria="Shop card">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg>
-          </button>
-        </div>
       </main>
       <div class="ld-info" hidden>
         <p class="ld-msg" id="ld-msg" role="status">開店準備中</p>
@@ -158,8 +146,11 @@
 
     <header id="hud" class="hud" hidden>
       <div class="room-nav">
-        <a href="./" id="home" aria-label="店先に戻る" data-en-aria="Return to the entrance" title="店先に戻る" data-en-title="Return to the entrance">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h14v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6zM18 11h1a3 3 0 0 1 0 6h-2M2 22h18M8 2c-3 2 2 3 0 5m5-5c-3 2 2 3 0 5"/></svg>
+        <a href="./" id="home">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10 8V3h10v18H10v-5M15 12H2m4-4-4 4 4 4"/>
+          </svg>
+          <span data-en="Go outside">外に出る</span>
         </a>
         <button id="btn-menu" class="chip">
           <svg viewBox="0 0 26 24" aria-hidden="true">

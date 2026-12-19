@@ -238,7 +238,14 @@ html[lang='en'] .lang-switch [data-lang='en'] {
   gap: 9px;
   text-decoration: none;
 }
-.room-nav a { width: 40px; }
+.room-nav a {
+  padding-inline: 12px;
+  gap: 6px;
+  font: 500 13px/1 var(--gothic);
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.room-nav a svg { color: #ffdf9c; }
 .room-nav svg {
   width: 19px;
   height: 19px;
@@ -295,7 +302,7 @@ html[lang='en'] .lang-switch [data-lang='en'] {
   transform: translateY(-2px);
 }
 #btn-menu:active { transform: translateY(1px); }
-#btn-menu:focus-visible { outline: 2px solid #fff4d4; outline-offset: 4px; }
+.room-nav a:focus-visible, #btn-menu:focus-visible { outline: 2px solid #fff4d4; outline-offset: 4px; }
 .hud .bgm[aria-pressed='true'] { color: #ffda95; }
 .hud .vol { font-size: 13px; }
 .hud .tod-menu, .hud .vol-menu { border-radius: 5px; }
@@ -1238,7 +1245,7 @@ dialog :focus-visible, .card :focus-visible { outline: 3px solid #ac6322; outlin
     gap: 5px;
   }
   .room-nav { gap: 5px; }
-  .hud .room-nav a { width: 35px; }
+  .room-nav a { padding-inline: 9px; font-size: 12px; gap: 4px; }
   #btn-menu { padding-inline: 12px; font-size: 13px; gap: 6px; }
   .hud :is(.chip, .bgm, .vol, .back, .lang-switch, .room-nav a) { height: 36px; }
   .back { padding: 0 10px; font-size: 12px; }
@@ -1295,6 +1302,10 @@ dialog :focus-visible, .card :focus-visible { outline: 3px solid #ac6322; outlin
   .slide-dots { display: none; }
 }
 
+@media (min-width: 641px) and (max-width: 810px) {
+  .room-nav a svg { display: none; }
+  .room-nav a, .back { padding-inline: 8px; }
+}
 @media (max-width: 640px) {
 
   html[lang='ja'] .hud .lang-switch [data-lang='ja'],
@@ -1315,7 +1326,6 @@ dialog :focus-visible, .card :focus-visible { outline: 3px solid #ac6322; outlin
   .vol span {
     display: none;
   }
-  .room-nav { position: absolute; top: calc(100% + 6px); left: 10px; }
   .hud-nav { margin-left: auto; gap: 4px; }
   .hud .bgm { padding-inline: 7px; gap: 4px; }
   .hud .bgm-lbl { display: none; }
@@ -1324,6 +1334,16 @@ dialog :focus-visible, .card :focus-visible { outline: 3px solid #ac6322; outlin
   .hud .vol-menu { max-height: calc(100dvh - 64px); overflow-y: auto; }
   .shopcard { width: 100%; max-width: 380px; padding-inline: 18px; transform: none; }
   .sc-apps li { gap: 6px; padding-inline: 5px; }
+}
+
+@media (max-width: 640px) and (orientation: portrait), (max-width: 479px) {
+  .hud { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .hud .power-toggle { position: absolute; top: max(10px, env(safe-area-inset-top)); right: 10px; }
+  .hud .vol-menu { max-height: calc(100dvh - 106px); }
+}
+
+@media (min-width: 480px) and (max-width: 640px) and (orientation: landscape) {
+  .room-nav { position: absolute; top: calc(100% + 6px); left: 10px; }
 }
 
 .chip,
